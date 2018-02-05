@@ -4,7 +4,7 @@ DISCLOSURE: _I am hardly a developer, so this is still very much a work in progr
 
 1) Plug in USB - encrypt this USB, if possible
 
-2) Query this USB for CLI- can be done through Mac command line using this command - `system_profiler SPUSBDataType` - which returns alot of information about any external volumes which are currently connected (not sure if this is JSON format?) 
+2) Query this USB for UUID- using CLI this can be done through Mac command line using this command - `system_profiler SPUSBDataType` - which returns alot of information about any external volumes which are currently connected (not sure if this is JSON format?) 
 
 3) Parse this for UUID, return hash of value
 
