@@ -1,4 +1,4 @@
-DISCLOSURE: _This paper greatly relies on the ideas of other members of the ethereum community (specifically the shared knowledge and explanations provided by Taylor Monohan, founder of MyEtherWallet) and seeks only to postulate an alternative, perhaps more relatable, method for newbie ethereum users to deterministically generate their own private key. _
+DISCLOSURE: __This paper greatly relies on the ideas of other members of the ethereum community (specifically the shared knowledge and explanations provided by Taylor Monohan, founder of MyEtherWallet) and seeks only to postulate an alternative, perhaps more relatable, method for newbie ethereum users to deterministically generate their own private key. __
 
 ## Background: 
 
