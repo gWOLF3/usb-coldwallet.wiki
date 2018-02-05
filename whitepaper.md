@@ -28,9 +28,9 @@ While the cold wallet market leaders such as Trezor or Ledger nano provide excel
 
 Typical private keys are 
 
-Most USB drives are produced with a unique UUID tag. UUID stands for universally unique identifier— a 128 bit number used to identify information in computer systems. According to wikipedia "The term globally unique identifier (GUID) is also used.
+Most USB drives are produced with a unique UUID tag. UUID stands for universally unique identifier— a 128 bit number used to identify information in computer systems. According to the wikipedia UUID page: 
 
-When generated according to the standard methods, UUIDs are for practical purposes unique, without depending for their uniqueness on a central registration authority or coordination between the parties generating them, unlike most other numbering schemes. While the probability that a UUID will be duplicated is not zero, it is close enough to zero to be negligible.
+"When generated according to the standard methods, UUIDs are for practical purposes unique, without depending for their uniqueness on a central registration authority or coordination between the parties generating them, unlike most other numbering schemes. While the probability that a UUID will be duplicated is not zero, it is close enough to zero to be negligible.
 
 Thus, anyone can create a UUID and use it to identify something with near certainty that the identifier does not duplicate one that has already been, or will be, created to identify something else. Information labeled with UUIDs by independent parties can therefore be later combined into a single database, or transmitted on the same channel, without needing to resolve conflicts between identifiers." 
 
