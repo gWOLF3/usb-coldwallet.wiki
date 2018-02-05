@@ -70,6 +70,18 @@ As discussed earlier, instead of a potential hacker needing to brute force throu
 
 In our case, we will be taking the SHA-256 hash of a USB's 128-bit integer Unique Universal ID (represented by 32 hexadecimal (base-16) digit string, separated by hyphens; a total of 36 characters) along with a user generated password. This combination may reduce the computational effort required by any potential hacker but still not enough to make economic sense. Furthermore, because this metholodoloy is only meant to represent a low-cost alternative for would be ethereum users who may not have enough invested to find purchasing a more secure hardware wallet economically efficient, the financial incentive for brute force hacking is further reduced. 
 
+## Additional Resources:
+
+https://en.wikipedia.org/wiki/Universally_unique_identifier
+
+https://en.wikipedia.org/wiki/Advanced_Encryption_Standard
+
+https://www.reddit.com/r/ethereum/comments/4p2mss/why_did_ethereum_make_it_possible_to_unlock/
+
+https://myetherwallet.github.io/knowledge-base/faq/
+
+
+
  
  
 
