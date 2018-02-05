@@ -1,4 +1,4 @@
-DISCLOSURE: _I am hardly a developer so this is still very much a work in progress. These steps should eventually be done in some succinct and secure way which enables all steps to be done at the same time. _
+DISCLOSURE: _I am hardly a developer, so this is still very much a work in progress. These steps should eventually be done in some succinct and secure way which enables all steps to be done at the same time._ 
 
 ### Basic Steps (High Level):
 
