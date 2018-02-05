@@ -1,10 +1,30 @@
-## General: 
+## Background: 
 
 For most people, crypto currency remains little understood and therefore, the security standards and best practices for how to securely store crypto assets are concurrently misunderstood. 2017 saw an enormous amount increased attention and investment in the crypto currency space— most people continuing to hold their investments in online exchanges. While this model in coincident with traditional the thought processes for investments which rely on the exchanges to secure and back their investments, most crypto exchanges remain without FDIC insurance standards or ability to recoup stolen funds. Because an exchange typically holds all the users private keys, if the security or accessibility of that exchange is compromised for any reason, the user may loose their assets without any means of repercussion. 
+
+Ethereum is based on public key cryptography, more specifically elliptic curve cryptography which is very widely used in the world even outside ethereum. The ethereum blockchain relies on private/public 256 bit key pairs expressed as 64 digit strings. Unlike the more commonly used methodology of most applications which rely on username/password pairings, as a decentralized application ethereum relies on deterministic mathmatical proofing to relate unique private keys to public account adresses. Unlike using a typical bank account which uses a centralized database to store user's passwords (or hashes of users passwords) to validate identity, users of ethereum need only provide one private key address. This negates the need for any centralized key:value store. 
+
+So does this mean that anyone can randomly type in 64 digit strings and gain access to someone else's account? Well, _yes and no_. In theory you could just randomly type in a string of 64 hexadecimal characters until you get one that matched but it is highly unlikely to do so. 
+
+To quote from MyEtherWallet's FAQ page, "in theory you could just type in a string of 64 hexadecimal characters until you got one that matched. In fact, smart people could write a program to very quickly check random private keys. This is known as "brute-forcing" or "mining" private keys. People have thought about this long and hard, especially when Bitcoin exploded. With a few very high end servers, they may be able to check 1M+ keys / second. However, even checking that many per second would not yield access to make the cost of running those servers even close to worth while - it is more likely you, and your great-grandchildren, will die before getting a match" 
+
+Taylor Monahan, founder of MyEtherWaller, does a good job of putting this into perspective:
+
+"You know if you want a list of ANY combination 4 numbers, you have to do 10*10*10*10? Because there are 10 choices for each number? So that's 10,000?
+
+Well for private keys, each character can be 0-9 or a-f. So that is 16 possibilities, not 10. And there are 64 characters, not 4. So it would be: 16*16*16*16*16........... or 1664 (2256 if you want to talk in bytes instead of characters like fancy math people). This comes out to 1.15792089e77 or
+
+115,792,089,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000
+
+It's just...too big to handle. Too big for computers to handle, as well. You would just be sitting there running a room full of servers for years and years and years and years and they wouldn't ever come up with anything, but you would be spending all this money running them."
+
+So then, the question remains, how should I securely store my private key? 
 
 While the cold wallet market leaders such as Trezor or Ledger nano provide excellent solutions for cold wallet storage, many people who may only have small amounts invested and choose not to spend the extra $70-$100 remain unprotected. Therefore, I am proposing an cost efficient alternative to purchasing a specialized cold wallet by utilizing a USB drives unique UUID along with cryptographic proofing. By providing an everyday, easily understandable open source alternative to offline wallet storage, I hope to provide the ability for newcomers and microinvestors a low cost, relatively secure solution to storing their crypto assets. 
 
 ## Overview:
+
+Typical private keys are 
 
 Most USB drives are produced with a unique UUID tag. UUID stands for universally unique identifier— a 128 bit number used to identify information in computer systems. According to wikipedia "The term globally unique identifier (GUID) is also used.
 
@@ -13,6 +33,49 @@ When generated according to the standard methods, UUIDs are for practical purpos
 Thus, anyone can create a UUID and use it to identify something with near certainty that the identifier does not duplicate one that has already been, or will be, created to identify something else. Information labeled with UUIDs by independent parties can therefore be later combined into a single database, or transmitted on the same channel, without needing to resolve conflicts between identifiers." 
 
 The general idea is that these UUIDs can only be called by a local machine, so we can use them as an additional security protocol for private key generation. By using a local command line tool to call this UUID and hashing it together with a unique passphrase using a SHA-256 to generate a private key, we can create a highly simplistic yet secure methodology for accessing an online wallet. This is because, rather than needing to write down our public key, or storing in browser, we can divide the security risk into two factors 1) an offline 128 bit key tagged to our USB drive and 2) an user generated password, which are never stored online. 
+
+## Problems:
+
+Lets talk about entropy using brainwallet as a case study. Reading from bitcoin wiki, 
+
+"A brainwallet refers to the concept of storing Bitcoins in one's own mind by memorizing a mnemonic recovery phrase. If the mnemonic is not recorded anywhere, the Bitcoins can be thought of as being held only in the mind of the owner. If a brainwallet is forgotten or the person dies or is permanently incapacitated, the Bitcoins are lost forever. Using memory techniques allow them to be memorized and recalled easily.To create a brainwallet, use Bitcoin wallet software to generate a mnemonic seed and then memorize it. Such seeds are generated by wallets like Electrum, Armory and Mycelium."
+
+So early on, brain wallets allowed users to generate their own mnemonic seed. Sounds secure right? Not so much. Turns out humans are not so good at generating random keys. 
+
+Lets refer again to Taylor Monohan, who is much smarter than me, to explain how this process worked: 
+
+"... In Bitcoin land, brain wallets are/were much more popular. Most of the most popular Ethereum Wallets work like this:
+
+1) Computer generate truly super ultra random seed.
+
+2) Use this as seed for private key
+
+Even Jaxx does this: the mnemonic that you save is a super ultra randomly generated seed which you then use to access your account. On the backend, they are going seed -> private key rather than just private key.
+
+Brain Wallets allow you to generate a seed. You could use the seed "asdfasdf" or "Say hello to my little gun" or "I love you" or whatever you wanted. live.ether.camp has a brain wallet feature on their site (press "Get Address")
+
+If you create new wallet with seed 123456789. You will get an address 62f689837da39b1b50ad39d79e924989e340e0bb. Surprise! This address DOES have a balance (albeit very small). And that is how you get access to people's wallets without having to guess thru 2256 private keys. You narrow the possible scope so that the master list is far, far less than 2256. Because humans are humans. This is known as "entropy." True random number generators have "sufficient entropy". Your brain does not have sufficient entropy.
+
+So, back to Bitcoin-land. Brain wallets were very popular and so hackers did indeed crack human readable passwords. These included computing thru the top password lists. Computing through top movie quotes, song titles, band names. Computing through popular historical (or not that historical) figure's names.
+
+When the main lists had been checked, they started doing exactly what you said: they had a list of brainwallet seed phrases and would watch them. This resulted in users depositing 1BTC into a brand new account, only to watch it stolen <1 minute later by this program. The list of phrases that crackers have cracked is one of the most interesting studies in 'humans trying to create strong passwords' ever...
+
+The other way to get private keys without trying all the private keys is to find other ways that a key may have been generated with weak entropy. We've covered that humans are terrible at entropy. But, humans can also write programs with weak entropy. In the case of brainwallet.org they doubled up on the shitstorm of weak entropy. Not only did they let users generate entropy, but they then gave more risk-adversed users an option to "generate a random seed" button. Problem? They were using Math.random() which is not a sufficient source of entropy and therefore white-hat and black-hats bruteforced many "randomly" generated keys created and took the BTC. Some were returned, many were not"
+
+Alright, if your still reading here, congratulations and thank you. Now how does this all fit back into my suggested alternative to storing private keys via USB. It *_does_*, unfortunately, create a small problem of reducing entropy. 
+
+As discussed earlier, instead of a potential hacker needing to brute force through the ~115,792,089,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 possible private keys to find one with a balance, they could instead, cleverly, mimic how that private key might be getting generated. 
+
+In our case, we will be taking the SHA-256 hash of a USB's 128-bit integer Unique Universal ID (represented by 32 hexadecimal (base-16) digit string, separated by hyphens; a total of 36 characters) along with a user generated password. In this case, the computational effort required by any potential hacker might be reduced, but still not enough to make economic sense. Furthermore, this metholodoloy is only meant to represent a low-cost alternative for would be ethereum users who may not have enough invested to find purchasing a more secure harware wallet economically efficient. 
+
+ 
+ 
+
+
+
+
+
+
 
 
 
