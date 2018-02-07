@@ -104,6 +104,12 @@ https://www.reddit.com/r/ethereum/comments/4p2mss/why_did_ethereum_make_it_possi
 
 https://myetherwallet.github.io/knowledge-base/faq/
 
+https://www.reddit.com/r/ethereum/comments/6j7445/how_secure_is_metamask/djcdu8n/
+
+https://myetherwallet.github.io/knowledge-base/private-keys-passwords/difference-beween-private-key-and-keystore-file.html
+
+
+
 
 
  
