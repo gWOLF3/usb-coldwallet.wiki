@@ -14,7 +14,7 @@ Taylor Monahan, founder of MyEtherWaller, does a good job of putting this into p
 
 "You know if you want a list of ANY combination 4 numbers, you have to do 10x10x10x10? Because there are 10 choices for each number? So that's 10,000?
 
-Well for private keys, each character can be 0-9 or a-f. So that is 16 possibilities, not 10. And there are 64 characters, not 4. So it would be: 16x16x16x16x16........... or 1664 (2256 if you want to talk in bytes instead of characters like fancy math people). This comes out to 1.15792089e77 or
+Well for private keys, each character can be 0-9 or a-f. So that is 16 possibilities, not 10. And there are 64 characters, not 4. So it would be: 16x16x16x16x16........... or 16^64 (2256 if you want to talk in bytes instead of characters like fancy math people). This comes out to 1.15792089e77 or
 
 115,792,089,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000
 
