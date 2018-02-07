@@ -24,9 +24,27 @@ So then, the question remains, how should I securely store my private key?
 
 While the cold wallet market leaders such as Trezor or Ledger nano provide excellent solutions for cold wallet storage, many people who may only have small amounts invested and choose not to spend the extra $70-$100 remain unprotected. Therefore, I am proposing an cost efficient alternative to purchasing a specialized cold wallet by utilizing a USB drives unique UUID along with cryptographic proofing. By providing an everyday, easily understandable open source alternative to offline wallet storage, I hope to provide the ability for newcomers and microinvestors a low cost, relatively secure solution to storing their crypto assets. 
 
-## Overview:
+## Overview of Cold vs Hot Wallets:
 
-Typical private keys are 
+Typically, your ethereum wallets can be stored using a variety of methods (please see link below to myEtherWallet's FAQ for more detailed information). Ultimately though, your always signing with your private key. The differences therefore represent various methodologies how this private key is encrypted, stored, and generated. One primary difference between these methodologies is hot vs cold; in other words, are you connected to the internet or not when accessing your private key? 
+
+The current most popular 'hot' wallet solution used to access Dapps on ethereum is Metamask. Metamask offers a very user friendly hot wallet that is also relatively secure since it is tied to your browser. Here's a quote from a metamask develop posted of the r/metamask reddit channel: 
+
+"Today, MetaMask is indeed a "hot" wallet, in that you use it on a computer connected to the internet. This is usually considered less secure, because if a machine is on the internet, it could be accessed remotely, and keys could be stolen.
+
+Unlike Jaxx, MetaMask always stores your seed phrase encrypted with your password, so we have a slight advantage in that an attacker with full access to your computer would also need you to have MetaMask unlocked to have a chance of using your accounts. This could also be done by recording your MetaMask password and having total control of your computer.
+
+I absolutely recommend storing value off-line as much as possible. When I use MetaMask to exchange some value, I try to transfer that value back to a "colder" wallet soon. If I don't, I accept that there's a risk involved."
+
+So, what then are the most common 'cold' wallet solutions today? 
+
+For starters, you have a 'paper wallet'. This means literally just writing your private key down on a piece of paper. Pretty simple... just don't loose that piece of paper. 
+
+Step up a notch and you have some other fairly basic strategies using an 'encrypted USB drive'. With an encrypted USB, you can save a JSON keystore file which will be used as a seed to deterministically generate your private key. You can also just save a pain text version of your private key (not recommended). The idea of a USB keystore has been further perfected by companies such as Ledger or Trezor; uses a mnemonic seed (24 word seed) to generate private key further protected by user password. Your account is then only accessible while this external device is plugged in to your local machine. 
+
+Therefore, I am simply proposing an alternative low cost methodology for offline wallet storage to holding a keystore or private key string by leveraging the unique UUID already inherent to all ordinary USB drives.  
+
+## Deterministically Generate Unique Private Key using USB's UUID:
 
 Most USB drives are produced with a unique UUID tag. UUID stands for universally unique identifier— a 128 bit number used to identify information in computer systems. According to the wikipedia UUID page: 
 
@@ -35,6 +53,12 @@ Most USB drives are produced with a unique UUID tag. UUID stands for universally
 Thus, anyone can create a UUID and use it to identify something with near certainty that the identifier does not duplicate one that has already been, or will be, created to identify something else. Information labeled with UUIDs by independent parties can therefore be later combined into a single database, or transmitted on the same channel, without needing to resolve conflicts between identifiers." 
 
 The general idea is that these UUIDs can only be called by a local machine, so we can use them as an additional security protocol for private key generation. By using a local command line tool to call this UUID and hashing it together with a unique passphrase using a SHA-256 to generate a private key, we can create a highly simplistic yet secure methodology for accessing an online wallet. This is because, rather than needing to write down our public key, or storing in browser, we can divide the security risk into two factors 1) an offline 128 bit key tagged to our USB drive and 2) an user generated password, which are never stored online. 
+
+Lets compare this to a very similar solution of holding a keystore file on an encrypted flashdrive: 
+
+With a keystore file on an encrypted flash, you have 2 levels of security if someone was to steal this flashdrive. First, they would actaully need to decrypt the flashdrive to access keystore file. Since this keystore file is basically an excrypted version of your private key, the hacker would also need to then brute force this password. (tip: dont use the same password to encrypt your flashdrive as you do to access your keystore file!) 
+
+Using the USB's UUID is not much different than using a keystore file. There are still two levels of security. The difference lies at the second level. If a hacker was to snatch up your USB drive and decrypt it, once they found a keystore file, it would be like finding a locked safe. They know that what they have probably contains value and will continue to try to break in. Using a flashdrive's inherent UUID as a sudo for keystore, the "locked safe" would be hiding in plain sight. The hacker may open the USB drive but see nothing to suggest that it contains valuable information.  Even if they were to figure it out, they would still need the user generated password (or hash of) to append to UUID in order to crack your private key. 
 
 ## Problems:
 
